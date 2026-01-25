@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thassiane Lima | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="stars-bg"></div>
+
+    <div class="floating-badge">
+        <span class="pulse-dot"></span>
+        <span class="badge-text">Disponível para novos desafios</span>
+    </div>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="system-time">
+                <div class="clock" id="digital-clock">00:00:00</div>
+                <div class="date-sidebar" id="current-date">SINC_DATA</div>
+            </div>
+            
+            <div class="profile-section">
+                <div class="profile-hex">
+                    <img src="eufoto.jpeg" alt="Thassiane Lima">
+                </div>
+                <h3 class="profile-name">Thassiane Lima</h3>
+                <div class="profile-rank">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <div class="menu-group">
+                    <a href="#" class="nav-item active"><i class="fa-solid fa-house"></i> Home</a>
+                    <a href="#" class="nav-item" id="theme-toggle"><i class="fa-solid fa-circle-half-stroke"></i> Tema</a>
+                </div>
+                
+                <p class="nav-label">Contatos</p>
+                <div class="social-grid">
+                    <a href="https://api.whatsapp.com/send?phone=5571987207713" class="social-box" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://github.com/Thassianelima" class="social-box" target="_blank"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/thassianelima/" class="social-box" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 id="greeting" class="glitch-text custom-gradient-title">SISTEMA_ATIVO</h1>
+            </header>
+
+            <section class="bio-section">
+                <div class="info-card bio-card">
+                    <div class="card-header">
+                        <span class="header-dot"></span>
+                        <span class="label">SOBRE MIM</span>
+                        <span class="star-anim">✨</span>
+                    </div>
+                    <p class="elegant-text">
+                        Desenvolvedora focada em construir interfaces que unem <strong>estéticas fáceis de compreensão</strong> e <strong>funcionalidade absoluta</strong>. Transformando pixels em sonhos digitais com precisão técnica e olhar artístico.
+                    </p>
+                </div>
+            </section>
+
+            <section class="projects-section">
+                <h2 class="section-title custom-gradient-title">PROJETOS</h2>
+                
+                <div class="carousel-viewport">
+                    <div class="carousel-track" id="track">
+                        
+                        <div class="project-card">
+                            <div class="card-image-wrapper">
+                                <div class="card-image-placeholder img-zenstudy"></div>
+                                <div class="card-badge">ATIVO</div>
+                            </div>
+                            <div class="card-content">
+                                <h3>ZenStudy</h3>
+                                <p class="status">Ambiente de Foco & Estudo</p>
+                                <div class="tech-stack">
+                                    <span>HTML</span><span>CSS</span><span>JS</span>
+                                </div>
+                                <div class="card-links">
+                                    <a href="https://github.com/Thassianelima/ZenStudy" target="_blank"><i class="fa-brands fa-github"></i></a>
+                                    <a href="https://thassianelima.github.io/ZenStudy/login.html" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <div class="card-image-wrapper">
+                                <div class="card-image-placeholder img-wallet"></div>
+                                <div class="card-badge">PREMIUM</div>
+                            </div>
+                            <div class="card-content">
+                                <h3>Pastel Wallet</h3>
+                                <p class="status">Gestão Financeira Luxe</p>
+                                <div class="tech-stack">
+                                    <span>JS</span><span>CSS</span><span>HTML</span>
+                                </div>
+                                <div class="card-links">
+                                    <a href="https://github.com/Thassianelima/Pastel-Wallet" target="_blank"><i class="fa-brands fa-github"></i></a>
+                                    <a href="https://thassianelima.github.io/Pastel-Wallet/" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <div class="card-image-wrapper">
+                                <div class="card-image-placeholder img-nebula"></div>
+                                <div class="card-badge">EM BREVE</div>
+                            </div>
+                            <div class="card-content">
+                                <h3>Próxima ideia</h3>
+                                <p class="status">Carregando Novas Ideias...</p>
+                                <div class="tech-stack">
+                                    <span>.</span><span>.</span>
+                                </div>
+                                <div class="card-links">
+                                    <a href="#" style="opacity: 0.3; pointer-events: none;"><i class="fa-brands fa-github"></i></a>
+                                    <a href="#" style="opacity: 0.3; pointer-events: none;"><i class="fa-solid fa-lock"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="carousel-controls">
+                    <button class="nav-btn" id="prevBtn"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="nav-btn" id="nextBtn"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </section>
+
+            <footer class="main-footer">
+                <p>MADE ♡ BY <span class="highlight">THASSIANE LIMA</span> • 2026</p>
+            </footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

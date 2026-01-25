@@ -1,0 +1,198 @@
+/* --- VARIÁVEIS --- */
+:root {
+    --bg: #0a0a0f; --sidebar: #0d0d14; --card: #14141c;
+    --text-primary: #ffffff; --text-secondary: #8b8b9e;
+    --accent: #ff2d95; --accent-glow: rgba(255, 45, 149, 0.4);
+    --border: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="light"] {
+    --bg: #f0f2f5; --sidebar: #ffffff; --card: #ffffff;
+    --text-primary: #1a1a1a; --text-secondary: #5a5a6e;
+    --accent: #d81b60; --border: #e1e1e1;
+}
+
+/* --- SCROLLBAR NAVEGADOR --- */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { 
+    background: linear-gradient(180deg, var(--accent) 0%, #000 100%); 
+    border-radius: 5px; border: 2px solid var(--bg);
+}
+
+/* --- BASE --- */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+/* AJUSTE GLOBAL PARA PERMITIR SCROLL */
+body { 
+    background: var(--bg); 
+    color: var(--text-primary); 
+    transition: 0.4s; 
+    overflow-y: auto; 
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* --- ESTRUTURA DASHBOARD --- */
+.dashboard-container { 
+    display: grid; 
+    grid-template-columns: 280px 1fr; 
+    min-height: 100vh;
+    height: auto; 
+}
+
+.sidebar { 
+    background: var(--sidebar); 
+    border-right: 1px solid var(--border); 
+    padding: 40px 25px; 
+    position: sticky; 
+    top: 0; 
+    height: 100vh; 
+    display: flex; 
+    flex-direction: column; 
+}
+
+.main-content { 
+    padding: 40px; 
+    display: flex; 
+    flex-direction: column; 
+    min-height: 100vh; 
+}
+
+/* --- COMPONENTES DA SIDEBAR --- */
+.system-time { text-align: center; border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 30px; }
+.clock { font-family: 'JetBrains Mono'; font-size: 1.6rem; color: var(--accent); font-weight: 800; }
+.date-sidebar { font-size: 0.65rem; color: var(--text-secondary); margin-top: 5px; }
+
+.profile-hex { width: 100px; height: 100px; margin: 0 auto 15px; border-radius: 50%; border: 2px solid var(--accent); overflow: hidden; box-shadow: 0 0 15px var(--accent-glow); }
+.profile-hex img { width: 100%; height: 100%; object-fit: cover; }
+.profile-name { text-align: center; font-family: 'Syne'; margin-bottom: 5px; }
+.profile-rank { color: var(--accent); text-align: center; font-size: 1.5rem; animation: glow 2s infinite alternate; }
+
+.nav-item { display: flex; align-items: center; gap: 12px; padding: 15px; text-decoration: none; color: var(--text-secondary); border-radius: 12px; margin-bottom: 10px; transition: 0.3s; }
+.nav-item.active, .nav-item:hover { background: var(--accent-glow); color: var(--accent); }
+
+.social-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.social-box { background: rgba(255,255,255,0.03); border: 1px solid var(--border); height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 10px; color: var(--text-secondary); transition: 0.3s; text-decoration: none; }
+.social-box:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
+
+/* --- CONTEÚDO PRINCIPAL --- */
+.custom-gradient-title { background: linear-gradient(90deg, var(--accent) 0%, #000 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }        
+.glitch-text { font-family: 'Syne'; font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; }
+
+.bio-card { background: var(--card); border: 1px solid var(--border); padding: 35px; border-radius: 20px; border-left: 5px solid var(--accent); margin: 30px 0; }
+
+/* --- VIEWPORT DE PROJETOS E CARROSSEL --- */
+.carousel-viewport { 
+    width: 100%;
+    overflow-x: auto; 
+    padding: 20px 0;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+}
+
+.carousel-track { 
+    display: flex; 
+    gap: 25px; 
+    width: max-content; 
+    padding: 10px;
+    transition: transform 0.5s ease;
+}
+
+.project-card { width: 320px; background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; transition: 0.4s; flex-shrink: 0; }
+.project-card:hover { transform: translateY(-10px); border-color: var(--accent); }
+
+.card-image-wrapper { position: relative; height: 180px; overflow: hidden; }
+.card-image-placeholder { width: 100%; height: 100%; background-size: cover; background-position: center; transition: 0.5s; }
+
+/* IMAGENS DOS CARDS */
+.img-zenstudy { background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('zenstudyfoto.png'); }
+.img-wallet { background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('fotowallet.png'); }
+.img-nebula { background: repeating-linear-gradient(45deg, #000, #0a0a0f 100px); opacity: 0.5; }
+
+.project-card:hover .card-image-placeholder { transform: scale(1.1); }
+.card-badge { position: absolute; top: 12px; right: 12px; background: var(--accent); color: #fff; font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 5px; }
+.card-content { padding: 20px; }
+.tech-stack { display: flex; gap: 6px; margin: 12px 0; }
+.tech-stack span { font-size: 10px; background: rgba(255, 255, 255, 0.05); padding: 3px 8px; border-radius: 4px; border: 1px solid var(--border); }
+
+.card-links { display: flex; gap: 15px; margin-top: 15px; border-top: 1px solid var(--border); padding-top: 15px; }
+.card-links a { color: var(--text-secondary); font-size: 1.2rem; transition: 0.3s; }
+.card-links a:hover { color: var(--accent); }
+
+.carousel-controls { display: flex; gap: 10px; margin-top: 20px; }
+.nav-btn { background: var(--card); border: 1px solid var(--border); color: var(--text-secondary); width: 45px; height: 45px; border-radius: 10px; cursor: pointer; transition: 0.3s; }
+.nav-btn:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+
+/* --- FLOATING BADGE --- */
+.floating-badge { 
+    position: fixed; top: 30px; right: 30px; background: var(--card); padding: 12px 20px; 
+    border-radius: 50px; border: 1px solid var(--accent); display: flex; align-items: center; 
+    gap: 12px; z-index: 9999; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); backdrop-filter: blur(10px); 
+}
+.badge-text { font-size: 0.75rem; font-weight: 700; color: var(--text-primary); text-transform: uppercase; }
+.pulse-dot { width: 10px; height: 10px; background: #00ff00; border-radius: 50%; position: relative; box-shadow: 0 0 10px #00ff00; }
+.pulse-dot::after { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; height: 100%; background: #00ff00; border-radius: 50%; animation: badge-pulse 2s infinite; opacity: 0.5; }
+
+@keyframes badge-pulse { 0% { width: 10px; height: 10px; opacity: 0.8; } 100% { width: 30px; height: 30px; opacity: 0; } }
+@keyframes glow { from { filter: drop-shadow(0 0 2px var(--accent)); } to { filter: drop-shadow(0 0 10px var(--accent)); } }
+
+/* --- FOOTER --- */
+.main-footer { margin-top: auto; padding: 40px 0; border-top: 1px solid var(--border); text-align: center; font-size: 0.8rem; color: var(--text-secondary); }
+.highlight { color: var(--accent); font-weight: 800; }
+
+/* --- STARS BG --- */
+#stars-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+.star { position: absolute; background: #fff; border-radius: 50%; opacity: 0.3; animation: twinkle var(--d) infinite ease-in-out; }
+@keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+/* --- RESPONSIVIDADE MOBILE (CORREÇÃO TOTAL) --- */
+@media (max-width: 1024px) {
+    .dashboard-container { 
+        grid-template-columns: 1fr; 
+        display: block; 
+    }
+
+    .sidebar { 
+        position: relative; 
+        width: 100%; 
+        height: auto; 
+        padding: 30px 20px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .main-content { 
+        padding: 20px;
+        width: 100%;
+        overflow: visible; 
+    }
+
+    .system-time, .nav-label, .social-grid { 
+        display: block; 
+        margin-bottom: 25px;
+    }
+    
+    .profile-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .carousel-track {
+        transform: none !important; 
+    }
+    
+    .carousel-controls {
+        display: none; 
+    }
+
+    .floating-badge {
+        position: absolute; 
+        top: 15px;
+        right: 15px;
+        padding: 8px 15px;
+    }
+    .badge-text { font-size: 0.65rem; }
+}
