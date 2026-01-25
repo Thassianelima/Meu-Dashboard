@@ -106,9 +106,24 @@ body {
 .card-image-placeholder { width: 100%; height: 100%; background-size: cover; background-position: center; transition: 0.5s; }
 
 /* IMAGENS DOS CARDS */
-.img-zenstudy { background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('zenstudyfoto.png'); }
-.img-wallet { background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('fotowallet.png'); }
-.img-nebula { background: repeating-linear-gradient(45deg, #000, #0a0a0f 100px); opacity: 0.5; }
+/* IMAGENS DOS CARDS */
+.img-zenstudy { 
+    background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('zenstudyfoto.png') !important; 
+    background-size: cover;
+    background-position: center;
+}
+
+/* Note que mudei para .img-pastelwallet para bater com o padrão de nomes que você usou antes */
+.img-pastelwallet, .img-wallet { 
+    background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('fotowallet.png') !important; 
+    background-size: cover;
+    background-position: center;
+}
+
+.img-nebula { 
+    background: repeating-linear-gradient(45deg, #000, #0a0a0f 100px); 
+    opacity: 0.5; 
+}
 
 .project-card:hover .card-image-placeholder { transform: scale(1.1); }
 .card-badge { position: absolute; top: 12px; right: 12px; background: var(--accent); color: #fff; font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 5px; }
